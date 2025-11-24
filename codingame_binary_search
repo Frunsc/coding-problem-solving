@@ -1,0 +1,61 @@
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdbool.h>
+
+int main() {
+    int W, H;
+    scanf("%d%d", &W, &H);
+
+    int N;
+    scanf("%d", &N);
+
+    int X0, Y0;
+    scanf("%d%d", &X0, &Y0);
+
+    int minx = 0, miny = 0;
+    int maxx = W - 1, maxy = H - 1;
+
+    int currx = X0, curry = Y0;
+
+    while (1) {
+        char dir[4];
+        scanf("%s", dir);
+
+        if (strcmp(dir, "UR") == 0) {
+            minx = currx + 1;
+            maxy = curry - 1;
+        }
+        else if (strcmp(dir, "UL") == 0) {
+            maxx = currx - 1;
+            maxy = curry - 1;
+        }
+        else if (strcmp(dir, "DR") == 0) {
+            minx = currx + 1;
+            miny = curry + 1;
+        }
+        else if (strcmp(dir, "DL") == 0) {
+            maxx = currx - 1;
+            miny = curry + 1;
+        }
+        else if (strcmp(dir, "U") == 0) {
+            maxy = curry - 1;
+        }
+        else if (strcmp(dir, "D") == 0) {
+            miny = curry + 1;
+        }
+        else if (strcmp(dir, "L") == 0) {
+            maxx = currx - 1;
+        }
+        else if (strcmp(dir, "R") == 0) {
+            minx = currx + 1;
+        }
+
+        currx = (minx + maxx) / 2;
+        curry = (miny + maxy) / 2;
+
+        printf("%d %d\n", currx, curry);
+    }
+
+    return 0;
+}
